@@ -1161,6 +1161,20 @@ async function enviarYVerResultados() {
   };
   resultadosCalculados.res.forEach(r => datos[r.estilo] = r.pct);
 
+  // Selecciones (imágenes/colores elegidos) -> para mostrarlas en la carpeta DTE
+  const selecciones = [...seleccion].map(k => INDICE_ITEMS[k]).filter(Boolean).map(it =>
+    it.tipoRender === "color"
+      ? { t: "color", hex: it.hex, nombre: it.nombre || "", seccion: it.seccionId }
+      : { t: "img", img: String(it.img || "").split("?")[0], nombre: it.valor || "", seccion: it.seccionId, estilo: it.estilo }
+  );
+  try {
+    fetch("https://mi-carpeta-dte.up.railway.app/api/test-selecciones", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ nombre: datos.nombre, selecciones: selecciones })
+    }).catch(() => {});
+  } catch (e) {}
+
   if (URL_GOOGLE_SHEETS || URL_CRM) {
     const btn = document.getElementById("btn-ver");
     btn.disabled = true; btn.textContent = "Guardando…";
