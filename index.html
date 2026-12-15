@@ -1171,7 +1171,7 @@ async function enviarYVerResultados() {
     fetch("https://mi-carpeta-dte.up.railway.app/api/test-selecciones", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ nombre: datos.nombre, selecciones: selecciones })
+      body: JSON.stringify({ nombre: datos.nombre, correo: datos.correo, selecciones: selecciones })
     }).catch(() => {});
   } catch (e) {}
 
